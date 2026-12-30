@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-electric-blue: #079ED1;
+    --color-cyan: #00B5D9;
+    --color-vibrant-pink: #EF55B0;
+    --color-soft-pink: #F48CB9;
+    --color-magenta: #C72BA5;
+    --color-deep-violet: #302064;
+    --color-indigo: #334B91;
+    --color-white: #FFFFFF;
+    --color-soft-bg: #F8F7FC;
+    --color-ink: #1A1438;
+    --color-muted: #5B5478;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--color-ink);
+    background-color: var(--color-soft-bg);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Academic Spectrum Custom Utilities */
+.spectrum-gradient {
+  background: linear-gradient(135deg, #079ED1 0%, #334B91 45%, #C72BA5 80%, #EF55B0 100%);
+}
+
+.spectrum-gradient-cyan {
+  background: linear-gradient(135deg, #00B5D9 0%, #079ED1 50%, #334B91 100%);
+}
+
+.spectrum-gradient-magenta {
+  background: linear-gradient(135deg, #EF55B0 0%, #C72BA5 50%, #302064 100%);
+}
+
+.spectrum-text-gradient {
+  background: linear-gradient(135deg, #079ED1 0%, #334B91 40%, #C72BA5 75%, #EF55B0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.spectrum-text-gradient-light {
+  background: linear-gradient(135deg, #00B5D9 0%, #F48CB9 55%, #EF55B0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.spectrum-border-gradient {
+  position: relative;
+}
+
+.spectrum-border-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #00B5D9, #334B91, #C72BA5, #EF55B0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.glass-dark {
+  background: rgba(48, 32, 100, 0.72);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+.oversized-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
